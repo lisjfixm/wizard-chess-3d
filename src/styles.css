@@ -1,4 +1,6 @@
+/* wizard-chess-3d — v1.9: draw settlement overlay, camera/script shortcuts */
 :root {
+  --deploy-rev: "v1.9";
   --bg: #0a0e27;
   --hud-bg: rgba(18, 18, 50, 0.78);
   --hud-border: rgba(77, 208, 225, 0.36);
