@@ -75,6 +75,12 @@ npm run preview
 
 狀態變更會廣播 `wizardchess:autoplaychange`、`effectschange`、`aidifficultychange`、`historychange`、`scenemodechange`、`qualitychange`、`languagechange` 事件。
 
+## 對局結算與快捷鍵
+
+- 將死：國王倒下動畫＋結算覆蓋層（重播／新局／關閉）。
+- 逼和（無合法步且未被將軍）與子力不足和局（K vs K、K+單輕子 vs K、同色格雙象）：自動判定和局，顯示和局覆蓋層（新局／關閉）。
+- 快捷鍵：`1`–`4` 切換玩家／俯瞰／側面／全景視角；`[` `]` 於劇本模式（`loadNotation` API 載入後）步退／步進；`H` 隱藏介面；`P` 暫停觀戰。
+
 ## 觀戰模式細節
 
 - 觀戰暫停（`setAutoPaused` 或按鈕／快捷鍵 `P`）僅作用於當前連線階段，不寫入 localStorage；重新載入後自動恢復觀戰。

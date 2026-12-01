@@ -68,7 +68,7 @@ const dict = {
     'actions.controls': '控制项',
     'ui.expand': '展开',
     'ui.collapse': '收起',
-    'actions.controlsHint': '操作说明：点击棋子移动 • 左键拖曳：旋转视角 • 右键拖曳：平移 • 滚轮：缩放 • WASD + R/F：自由飞行视角 • H：隐藏介面 • P：暂停观战',
+    'actions.controlsHint': '操作说明：点击棋子移动 • 左键拖曳：旋转视角 • 右键拖曳：平移 • 滚轮：缩放 • WASD + R/F：自由飞行视角 • 1–4：切换视角 • [ ]：剧本步退/步进 • H：隐藏介面 • P：暂停观战',
     'actions.touchHint': '触控操作：点击棋子移动 • 单指拖曳：旋转视角 • 双指拖曳：平移画面 • 双指缩放：调整远近',
 
     'sections.ops': '对局操作',
@@ -217,6 +217,10 @@ const dict = {
     'checkmate.replay': '重播国王倒下',
     'checkmate.newGame': '新局',
     'checkmate.dismiss': '关闭',
+    'status.drawMaterial': '和局 — 子力不足',
+    'draw.title': '和局',
+    'draw.stalemateSub': '逼和 • {side}无合法棋步且未被将军',
+    'draw.materialSub': '双方剩余子力均不足以将死对方',
 
     'canvas.brand': '巫师棋',
     'canvas.lobbyTitle': '多人对战大厅 • 房间代码',
@@ -297,7 +301,7 @@ const dict = {
     'actions.controls': '控制項',
     'ui.expand': '展開',
     'ui.collapse': '收合',
-    'actions.controlsHint': '操作說明：點擊棋子移動 • 左鍵拖曳：旋轉視角 • 右鍵拖曳：平移 • 滾輪：縮放 • WASD + R/F：自由飛行視角 • H：隱藏介面 • P：暫停觀戰',
+    'actions.controlsHint': '操作說明：點擊棋子移動 • 左鍵拖曳：旋轉視角 • 右鍵拖曳：平移 • 滾輪：縮放 • WASD + R/F：自由飛行視角 • 1–4：切換視角 • [ ]：劇本步退/步進 • H：隱藏介面 • P：暫停觀戰',
     'actions.touchHint': '觸控操作：點擊棋子移動 • 單指拖曳：旋轉視角 • 雙指拖曳：平移畫面 • 雙指縮放：調整遠近',
 
     'sections.ops': '對局操作',
@@ -446,6 +450,10 @@ const dict = {
     'checkmate.replay': '重播國王倒下',
     'checkmate.newGame': '新局',
     'checkmate.dismiss': '關閉',
+    'status.drawMaterial': '和局 — 子力不足',
+    'draw.title': '和局',
+    'draw.stalemateSub': '逼和 • {side}無合法棋步且未被將軍',
+    'draw.materialSub': '雙方剩餘子力均不足以將死對方',
 
     'canvas.brand': '巫師棋',
     'canvas.lobbyTitle': '多人對戰大廳 • 房間代碼',
@@ -526,7 +534,7 @@ const dict = {
     'actions.controls': 'Controls',
     'ui.expand': 'Expand',
     'ui.collapse': 'Collapse',
-    'actions.controlsHint': 'Controls: Click a piece to move • Left-drag: orbit • Right-drag: pan • Wheel: zoom • WASD + R/F: free flight • H: hide UI • P: pause spectating',
+    'actions.controlsHint': 'Controls: Click a piece to move • Left-drag: orbit • Right-drag: pan • Wheel: zoom • WASD + R/F: free flight • 1–4: camera views • [ ]: script step • H: hide UI • P: pause spectating',
     'actions.touchHint': 'Touch: Tap a piece to move • One finger: orbit • Two fingers: pan • Pinch: zoom',
 
     'sections.ops': 'Game Actions',
@@ -675,6 +683,10 @@ const dict = {
     'checkmate.replay': 'Replay the fall',
     'checkmate.newGame': 'New Game',
     'checkmate.dismiss': 'Close',
+    'status.drawMaterial': 'Draw — insufficient material',
+    'draw.title': 'Draw',
+    'draw.stalemateSub': 'Stalemate • {side} has no legal move and is not in check',
+    'draw.materialSub': 'Neither side has enough material to deliver checkmate',
 
     'canvas.brand': 'Wizard Chess',
     'canvas.lobbyTitle': 'Multiplayer Lobby • Room Code',
@@ -755,7 +767,7 @@ const dict = {
     'actions.controls': 'コントロール',
     'ui.expand': '展開',
     'ui.collapse': '折りたたむ',
-    'actions.controlsHint': '操作：駒をクリックして移動 • 左ドラッグ：回転 • 右ドラッグ：パン • ホイール：ズーム • WASD + R/F：自由飛行 • H：UI を隠す • P：観戦一時停止',
+    'actions.controlsHint': '操作：駒をクリックして移動 • 左ドラッグ：回転 • 右ドラッグ：パン • ホイール：ズーム • WASD + R/F：自由飛行 • 1–4：視点切替 • [ ]：スクリプト操作 • H：UI を隠す • P：観戦一時停止',
     'actions.touchHint': 'タッチ：駒をタップして移動 • 1 本指：回転 • 2 本指：パン • ピンチ：ズーム',
 
     'sections.ops': '対局操作',
@@ -904,6 +916,10 @@ const dict = {
     'checkmate.replay': '倒れる様子を再生',
     'checkmate.newGame': '新規対局',
     'checkmate.dismiss': '閉じる',
+    'status.drawMaterial': '引き分け — 駒不足',
+    'draw.title': '引き分け',
+    'draw.stalemateSub': 'ステイルメイト • {side}に合法手がなく、チェックもされていません',
+    'draw.materialSub': '両陣営とも詰みに必要な戦力が足りません',
 
     'canvas.brand': 'ウィザードチェス',
     'canvas.lobbyTitle': 'マルチ対戦ロビー • ルームコード',

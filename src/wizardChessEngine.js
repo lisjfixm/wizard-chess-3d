@@ -3027,6 +3027,7 @@ export function initWizardChess() {
       kingFallAngleDeg: 0,
       phase: 'none'
     };
+    let drawState = { active: false, reason: null };
 
     const SAN_FILES = 'abcdefgh';
     const SAN_PIECE_LETTER = {
@@ -3150,6 +3151,16 @@ export function initWizardChess() {
       checkmateState.winnerColor = null;
       checkmateState.kingFallAngleDeg = 0;
       checkmateState.phase = 'none';
+      drawState.active = false;
+      drawState.reason = null;
+      const replayBtn = document.getElementById('btn-checkmate-replay');
+      if (replayBtn) replayBtn.style.display = '';
+      const crownEl = document.getElementById('checkmate-crown');
+      if (crownEl) crownEl.textContent = '';
+      const titleEl = document.getElementById('checkmate-title');
+      if (titleEl) titleEl.textContent = '';
+      const subEl = document.getElementById('checkmate-subtitle');
+      if (subEl) subEl.textContent = '';
       const overlay = document.getElementById('checkmate-overlay');
       if (overlay) {
         overlay.classList.remove('visible');
@@ -6222,6 +6233,28 @@ export function initWizardChess() {
         e.preventDefault();
         setAutoPaused(!autoPaused);
       }
+
+      if (e.code === 'Digit1' || e.code === 'Numpad1') {
+        e.preventDefault();
+        setCameraPreset('player');
+      } else if (e.code === 'Digit2' || e.code === 'Numpad2') {
+        e.preventDefault();
+        setCameraPreset('top');
+      } else if (e.code === 'Digit3' || e.code === 'Numpad3') {
+        e.preventDefault();
+        setCameraPreset('side');
+      } else if (e.code === 'Digit4' || e.code === 'Numpad4') {
+        e.preventDefault();
+        setCameraPreset('wide');
+      }
+
+      if (e.code === 'BracketLeft' && scriptedGameActive) {
+        e.preventDefault();
+        stepScriptBackward();
+      } else if (e.code === 'BracketRight' && scriptedGameActive) {
+        e.preventDefault();
+        stepScriptForward();
+      }
     });
 
     window.addEventListener('keyup', (e) => {
@@ -6284,10 +6317,61 @@ export function initWizardChess() {
       if (subEl) {
         subEl.textContent = t('checkmate.subtitle', { winner: winnerName, defeated: defeatedName });
       }
+      drawState.active = false;
+      drawState.reason = null;
+      const replayBtn = document.getElementById('btn-checkmate-replay');
+      if (replayBtn) replayBtn.style.display = '';
       if (overlay) {
         overlay.classList.add('visible');
       }
       checkmateState.bannerVisible = true;
+    }
+
+    function showDrawBanner(reason) {
+      const overlay = document.getElementById('checkmate-overlay');
+      const crownEl = document.getElementById('checkmate-crown');
+      const titleEl = document.getElementById('checkmate-title');
+      const subEl = document.getElementById('checkmate-subtitle');
+      const replayBtn = document.getElementById('btn-checkmate-replay');
+
+      drawState.active = true;
+      drawState.reason = reason;
+      if (crownEl) crownEl.textContent = '½';
+      if (titleEl) titleEl.textContent = t('draw.title');
+      if (subEl) {
+        subEl.textContent =
+          reason === 'stalemate'
+            ? t('draw.stalemateSub', {
+                side: currentTurn === 'w' ? t('status.sideWhite') : t('status.sideBlack')
+              })
+            : t('draw.materialSub');
+      }
+      if (replayBtn) replayBtn.style.display = 'none';
+      if (overlay) overlay.classList.add('visible');
+      checkmateState.bannerVisible = true;
+    }
+
+    function isInsufficientMaterial() {
+      const minors = [];
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const p = boardState[r][c];
+          if (!p || p.type === 'king') continue;
+          if (p.type === 'pawn' || p.type === 'rook' || p.type === 'queen') return false;
+          minors.push({ type: p.type, color: p.color, sq: (r + c) % 2 });
+        }
+      }
+      if (minors.length <= 1) return true; // K vs K, K+B vs K, K+N vs K
+      if (
+        minors.length === 2 &&
+        minors[0].type === 'bishop' &&
+        minors[1].type === 'bishop' &&
+        minors[0].color !== minors[1].color &&
+        minors[0].sq === minors[1].sq
+      ) {
+        return true; // same-color-square bishops cannot mate
+      }
+      return false;
     }
 
     function triggerCheckmateSequence(defeatedColor = currentTurn, winnerColor = null) {
@@ -6563,8 +6647,21 @@ export function initWizardChess() {
           if (!checkmateState.active) {
             triggerCheckmateSequence(currentTurn, currentTurn === 'w' ? 'b' : 'w');
           }
-        } else if (turnText) {
-          turnText.textContent = t('status.stalemate');
+        } else {
+          if (turnText) {
+            turnText.textContent = t('status.stalemate');
+          }
+          if (reviewingHistoryIndex === null && !checkmateState.bannerVisible && !drawState.active) {
+            showDrawBanner('stalemate');
+          }
+        }
+      } else if (isInsufficientMaterial()) {
+        gameOver = true;
+        if (turnText) {
+          turnText.textContent = t('status.drawMaterial');
+        }
+        if (reviewingHistoryIndex === null && !checkmateState.bannerVisible && !drawState.active) {
+          showDrawBanner('material');
         }
       } else {
         const turnLabel = currentTurn === 'w' ? t('status.turnWhite') : t('status.turnBlack');
@@ -7326,6 +7423,8 @@ export function initWizardChess() {
       }
       if (checkmateState.bannerVisible && checkmateState.winnerColor && checkmateState.defeatedColor) {
         showCheckmateBanner(checkmateState.winnerColor, checkmateState.defeatedColor);
+      } else if (checkmateState.bannerVisible && drawState.active) {
+        showDrawBanner(drawState.reason);
       }
       try {
         window.dispatchEvent(new CustomEvent('wizardchess:aidifficultychange', { detail: getAIDifficulty() }));
